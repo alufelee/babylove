@@ -1,0 +1,29 @@
+<!--record-card.wxml-->
+<view class="record-card">
+  <view class="card-header">
+    <text class="card-icon">{{icons[type]}}</text>
+    <text class="card-title">{{labels[type]}}</text>
+  </view>
+
+  <view class="card-body" wx:if="{{summary}}">
+    <view class="stat-row">
+      <text class="stat-label">今日次数</text>
+      <text class="stat-value">{{summary.count || 0}}次</text>
+    </view>
+
+    <view class="stat-row" wx:if="{{type === 'feeding'}}">
+      <text class="stat-label">总计</text>
+      <text class="stat-value">{{summary.total || 0}}ml</text>
+    </view>
+
+    <view class="stat-row" wx:if="{{type === 'sleep'}}">
+      <text class="stat-label">总时长</text>
+      <text class="stat-value">{{summary.duration || 0}}小时</text>
+    </view>
+  </view>
+
+  <view class="card-footer">
+    <button class="view-btn" bind:tap="onViewDetail">查看</button>
+    <button class="add-btn" bind:tap="onAddRecord">+</button>
+  </view>
+</view>

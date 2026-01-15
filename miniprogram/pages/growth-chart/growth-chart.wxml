@@ -1,0 +1,72 @@
+<!--growth-chart.wxml-->
+<view class="growth-chart-container">
+  <!-- 控制面板 -->
+  <view class="control-panel">
+    <view class="control-row">
+      <text class="control-label">图表类型</text>
+      <picker
+        range="{{chartTypes}}"
+        range-key="label"
+        bind:change="onChartTypeChange"
+      >
+        <view class="picker-value">
+          {{currentChartLabel}} ▼
+        </view>
+      </picker>
+    </view>
+
+    <view class="control-row" wx:if="{{isPremature}}">
+      <text class="control-label">月龄类型</text>
+      <picker
+        range="{{ageTypes}}"
+        range-key="label"
+        bind:change="onAgeTypeChange"
+      >
+        <view class="picker-value">
+          {{currentAgeLabel}} ▼
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 图表 -->
+  <view class="chart-wrapper">
+    <chart-line
+      data="{{growthData}}"
+      chart-type="{{chartType}}"
+      age-type="{{ageType}}"
+    />
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="stats-card" wx:if="{{growthData.length > 0}}">
+    <view class="stats-title">最近记录</view>
+
+    <scroll-view class="stats-list" scroll-y>
+      <view
+        class="stats-item"
+        wx:for="{{growthData.slice(-5).reverse()}}"
+        wx:key="id"
+      >
+        <text class="stats-date">{{item.recordDateStr}}</text>
+        <view class="stats-values">
+          <text class="stats-value" wx:if="{{chartType === 'height'}}">
+            {{item.height}}cm
+          </text>
+          <text class="stats-value" wx:if="{{chartType === 'weight'}}">
+            {{item.weight}}kg
+          </text>
+          <text class="stats-value" wx:if="{{chartType === 'headCircumference'}}">
+            {{item.headCircumference}}cm
+          </text>
+          <text class="stats-age">{{item.ageInMonths}}个月</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-record-section">
+    <button class="add-btn" bind:tap="onAddRecord">+ 添加记录</button>
+  </view>
+</view>

@@ -1,0 +1,101 @@
+<!--baby-edit.wxml-->
+<view class="baby-edit-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">{{isEdit ? '编辑宝宝' : '添加宝宝'}}</text>
+  </view>
+
+  <!-- 表单 -->
+  <form bind:submit="onSubmit">
+    <!-- 头像（暂时跳过） -->
+    <!-- <view class="form-section">
+      <view class="section-title">头像</view>
+      <view class="avatar-uploader">
+        <image class="avatar-preview" src="{{formData.avatar || '/assets/default-avatar.png'}}" />
+        <button class="avatar-btn">上传头像</button>
+      </view>
+    </view> -->
+
+    <!-- 基本信息 -->
+    <view class="form-section">
+      <view class="section-title">基本信息</view>
+
+      <!-- 名字 -->
+      <view class="form-item">
+        <text class="form-label">宝宝名字</text>
+        <input
+          class="form-input"
+          name="name"
+          placeholder="请输入宝宝名字"
+          value="{{formData.name}}"
+          bind:input="onNameChange"
+          maxlength="20"
+        />
+      </view>
+
+      <!-- 性别 -->
+      <view class="form-item">
+        <text class="form-label">性别</text>
+        <radio-group name="gender" bind:change="onGenderChange">
+          <label class="radio-item">
+            <radio value="male" checked="{{formData.gender === 'male'}}" />
+            <text>男宝宝</text>
+          </label>
+          <label class="radio-item">
+            <radio value="female" checked="{{formData.gender === 'female'}}" />
+            <text>女宝宝</text>
+          </label>
+        </radio-group>
+      </view>
+
+      <!-- 出生日期 -->
+      <view class="form-item">
+        <text class="form-label">出生日期</text>
+        <picker
+          mode="date"
+          name="birthDate"
+          value="{{formData.birthDate}}"
+          bind:change="onBirthDateChange"
+          end="{{today}}"
+        >
+          <view class="picker-value">
+            {{formData.birthDate || '请选择出生日期'}}
+          </view>
+        </picker>
+      </view>
+
+      <!-- 预产期 -->
+      <view class="form-item">
+        <text class="form-label">
+          预产期
+          <text class="form-tip">（用于纠正月龄计算）</text>
+        </text>
+        <picker
+          mode="date"
+          name="dueDate"
+          value="{{formData.dueDate}}"
+          bind:change="onDueDateChange"
+          end="{{today}}"
+        >
+          <view class="picker-value">
+            {{formData.dueDate || '请选择预产期'}}
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- 说明 -->
+    <view class="form-notice">
+      <text class="notice-icon">ℹ️</text>
+      <text class="notice-text">
+        如果宝宝是早产儿，预产期应晚于出生日期，系统会自动计算纠正月龄
+      </text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="form-actions">
+      <button class="action-btn cancel" bind:tap="onCancel">取消</button>
+      <button class="action-btn submit" form-type="submit">保存</button>
+    </view>
+  </form>
+</view>

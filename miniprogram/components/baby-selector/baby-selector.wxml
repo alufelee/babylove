@@ -1,0 +1,42 @@
+<!--baby-selector.wxml-->
+<view class="baby-selector" bind:tap="onSelectorTap">
+  <view class="selector-content" wx:if="{{currentBaby}}">
+    <image class="baby-avatar" src="{{currentBaby.avatar || '/assets/default-avatar.png'}}" />
+    <view class="baby-info">
+      <text class="baby-name">{{currentBaby.name}}</text>
+      <text class="baby-age">当前宝宝</text>
+    </view>
+    <text class="arrow" wx:if="{{showArrow}}">▼</text>
+  </view>
+</view>
+
+<!-- 选择弹窗 -->
+<view class="modal-mask" wx:if="{{showModal}}" bind:tap="onModalClose">
+  <view class="modal-content" catch:tap="">
+    <view class="modal-header">
+      <text class="modal-title">选择宝宝</text>
+      <text class="close-btn" bind:tap="onModalClose">✕</text>
+    </view>
+
+    <scroll-view class="modal-body" scroll-y>
+      <view
+        class="baby-item {{currentBaby && currentBaby.id === item.id ? 'active' : ''}}"
+        wx:for="{{babies}}"
+        wx:key="id"
+        bind:tap="onBabySelect"
+        data-id="{{item.id}}"
+      >
+        <image class="item-avatar" src="{{item.avatar || '/assets/default-avatar.png'}}" />
+        <view class="item-info">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-gender">{{item.gender === 'male' ? '男宝宝' : '女宝宝'}}</text>
+        </view>
+        <text class="check-icon" wx:if="{{currentBaby && currentBaby.id === item.id}}">✓</text>
+      </view>
+    </scroll-view>
+
+    <view class="modal-footer">
+      <button class="add-baby-btn" bind:tap="onAddBaby">+ 添加新宝宝</button>
+    </view>
+  </view>
+</view>

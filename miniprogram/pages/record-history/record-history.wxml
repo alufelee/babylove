@@ -1,0 +1,64 @@
+<!--record-history.wxml-->
+<view class="record-history-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">历史记录</text>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="records-list">
+    <view
+      class="record-item"
+      wx:for="{{records}}"
+      wx:key="id"
+      bind:tap="onRecordTap"
+      data-date="{{item.date}}"
+    >
+      <!-- 日期 -->
+      <view class="record-header">
+        <text class="record-date">{{item.date}}</text>
+        <text class="record-relative">{{item.relativeDesc}}</text>
+      </view>
+
+      <!-- 统计数据 -->
+      <view class="record-stats">
+        <view class="stat-item">
+          <text class="stat-icon">🍼</text>
+          <text class="stat-value">{{item.feedingCount}}</text>
+          <text class="stat-label">次</text>
+        </view>
+
+        <view class="stat-item">
+          <text class="stat-icon">💤</text>
+          <text class="stat-value">{{item.sleepHours}}</text>
+          <text class="stat-label">小时</text>
+        </view>
+
+        <view class="stat-item">
+          <text class="stat-icon">💩</text>
+          <text class="stat-value">{{item.diaperPoopCount}}</text>
+          <text class="stat-label">次</text>
+        </view>
+
+        <view class="stat-item">
+          <text class="stat-icon">💧</text>
+          <text class="stat-value">{{item.diaperPeeCount}}</text>
+          <text class="stat-label">次</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{records.length === 0 && !loading}}">
+      <text class="empty-icon">📝</text>
+      <text class="empty-text">暂无记录</text>
+    </view>
+
+    <!-- 加载更多 -->
+    <view class="load-more" wx:if="{{records.length > 0}}">
+      <text wx:if="{{loading}}">加载中...</text>
+      <text wx:elif="{{hasMore}}">下拉加载更多</text>
+      <text wx:else>没有更多了</text>
+    </view>
+  </view>
+</view>

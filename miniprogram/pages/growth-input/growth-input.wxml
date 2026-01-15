@@ -1,0 +1,92 @@
+<!--growth-input.wxml-->
+<view class="growth-input-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">记录生长数据 📏</text>
+  </view>
+
+  <!-- 月龄信息卡片 -->
+  <view class="age-info-card">
+    <view class="info-row">
+      <text class="info-label">实际月龄：</text>
+      <text class="info-value">{{ageInfo.actualAge}}</text>
+    </view>
+    <view class="info-row" wx:if="{{isPremature && ageInfo.correctedAge}}">
+      <text class="info-label">纠正月龄：</text>
+      <text class="info-value">{{ageInfo.correctedAge}}</text>
+      <text class="premature-tag">早产</text>
+    </view>
+  </view>
+
+  <!-- 表单 -->
+  <view class="form-section">
+    <!-- 记录日期 -->
+    <view class="form-item">
+      <text class="form-label">记录日期</text>
+      <picker
+        mode="date"
+        value="{{formData.recordDate}}"
+        bind:change="onDateChange"
+        end="{{today}}"
+      >
+        <view class="picker-value">{{formData.recordDate}}</view>
+      </picker>
+    </view>
+
+    <!-- 身长 -->
+    <view class="form-item">
+      <text class="form-label">身长（cm）</text>
+      <input
+        class="form-input"
+        type="digit"
+        placeholder="请输入身长"
+        value="{{formData.height}}"
+        bind:input="onFieldChange"
+        data-field="height"
+      />
+    </view>
+
+    <!-- 体重 -->
+    <view class="form-item">
+      <text class="form-label">体重（kg）</text>
+      <input
+        class="form-input"
+        type="digit"
+        placeholder="请输入体重"
+        value="{{formData.weight}}"
+        bind:input="onFieldChange"
+        data-field="weight"
+      />
+    </view>
+
+    <!-- 头围（可选） -->
+    <view class="form-item">
+      <text class="form-label">
+        头围（cm）
+        <text class="form-tip">（可选）</text>
+      </text>
+      <input
+        class="form-input"
+        type="digit"
+        placeholder="请输入头围"
+        value="{{formData.headCircumference}}"
+        bind:input="onFieldChange"
+        data-field="headCircumference"
+      />
+    </view>
+
+    <!-- 说明 -->
+    <view class="form-notice">
+      <text class="notice-icon">ℹ️</text>
+      <text class="notice-text">
+        建议每月固定时间测量，如每月1号。测量时保持宝宝放松状态。
+      </text>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="form-actions">
+    <button class="action-btn cancel" bind:tap="onCancel">取消</button>
+    <button class="action-btn submit" bind:tap="onSubmit">保存</button>
+  </view>
+</view>

@@ -1,0 +1,11 @@
+<!--chart-line.wxml-->
+<view class="chart-container" id="canvas-container">
+  <canvas
+    canvas-id="{{canvasId}}"
+    class="chart-canvas"
+    style="width: {{chartWidth}}px; height: {{chartHeight}}px;"
+  ></canvas>
+  <view class="chart-empty" wx:if="{{data.length === 0}}">
+    <text class="empty-text">暂无数据</text>
+  </view>
+</view>

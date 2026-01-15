@@ -1,0 +1,12 @@
+<!--date-picker.wxml-->
+<picker
+  mode="date"
+  value="{{value}}"
+  bind:change="onDateChange"
+>
+  <view class="date-picker">
+    <text class="date-value" wx:if="{{value}}">{{value}}</text>
+    <text class="date-placeholder" wx:else>{{placeholder}}</text>
+    <text class="date-icon">📅</text>
+  </view>
+</picker>

@@ -1,0 +1,48 @@
+<!--babies.wxml-->
+<view class="babies-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">宝宝管理</text>
+    <button class="add-btn" bind:tap="onAddBaby">+ 添加</button>
+  </view>
+
+  <!-- 宝宝列表 -->
+  <view class="babies-list">
+    <view
+      class="baby-item {{currentBabyId === item.id ? 'active' : ''}}"
+      wx:for="{{babies}}"
+      wx:key="id"
+    >
+      <!-- 宝宝信息 -->
+      <view class="baby-info" bind:tap="onSwitchBaby" data-id="{{item.id}}">
+        <image class="baby-avatar" src="{{item.avatar || '/assets/default-avatar.png'}}" />
+        <view class="baby-details">
+          <view class="baby-row">
+            <text class="baby-name">{{item.name}}</text>
+            <text class="baby-current" wx:if="{{currentBabyId === item.id}}">当前</text>
+          </view>
+          <view class="baby-row">
+            <text class="baby-gender">{{item.gender === 'male' ? '男宝宝' : '女宝宝'}}</text>
+            <text class="baby-age">{{item.actualAgeText}}</text>
+          </view>
+          <text class="baby-premature" wx:if="{{item.isPremature}}">
+            纠正月龄：{{item.correctedAgeText}}（早产）
+          </text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="baby-actions">
+        <button class="action-btn edit" bind:tap="onEditBaby" data-id="{{item.id}}">编辑</button>
+        <button class="action-btn delete" bind:tap="onDeleteBaby" data-id="{{item.id}}">删除</button>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{babies.length === 0}}">
+      <text class="empty-icon">👶</text>
+      <text class="empty-text">还没有添加宝宝</text>
+      <button class="empty-btn" bind:tap="onAddBaby">立即添加</button>
+    </view>
+  </view>
+</view>

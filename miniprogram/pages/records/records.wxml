@@ -1,0 +1,48 @@
+<!--records.wxml-->
+<view class="records-container">
+  <!-- 日期头部 -->
+  <view class="date-header">
+    <text class="date-text">📅 {{today}}  今天</text>
+  </view>
+
+  <!-- 喝奶记录 -->
+  <view class="record-section">
+    <view class="section-header">
+      <text class="section-title">🍼 喝奶  睡眠 💤</text>
+      <text class="section-stats">{{feedingCount}}次     {{sleepHours}}小时</text>
+    </view>
+    <view class="section-actions">
+      <button class="view-btn" bind:tap="onViewHistory">查看</button>
+      <button class="add-btn" bind:tap="onAddFeeding">+</button>
+    </view>
+  </view>
+
+  <!-- 便便记录 -->
+  <view class="record-section">
+    <view class="section-header">
+      <text class="section-title">便便记录 🍼</text>
+    </view>
+    <view class="record-list">
+      <block wx:if="{{recentRecords.length > 0}}">
+        <view class="record-item" wx:for="{{recentRecords}}" wx:key="id">
+          <text class="record-time">{{item.time}}</text>
+          <text class="record-detail">{{item.detail}}</text>
+        </view>
+      </block>
+      <text wx:else class="empty-text">暂无记录</text>
+    </view>
+    <button class="add-btn-small" bind:tap="onAddDiaper">+</button>
+  </view>
+
+  <!-- 小便记录 -->
+  <view class="record-section">
+    <view class="section-header">
+      <text class="section-title">小便记录 💧</text>
+      <text class="section-stats">{{diaperPeeCount}}次</text>
+    </view>
+    <button class="add-btn-small" bind:tap="onAddDiaper">+</button>
+  </view>
+
+  <!-- 查看历史 -->
+  <button class="history-btn" bind:tap="onViewHistory">查看历史记录</button>
+</view>

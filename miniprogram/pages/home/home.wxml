@@ -1,0 +1,63 @@
+<!--home.wxml-->
+<view class="home-container">
+  <!-- 宝宝卡片 -->
+  <view class="baby-card" bind:tap="onSwitchBaby">
+    <image class="baby-avatar" src="{{baby.avatar || '/assets/default-avatar.png'}}" />
+    <view class="baby-info">
+      <text class="baby-name">{{baby.name || '宝宝'}}</text>
+      <text class="baby-age" wx:if="{{!loading}}">{{ageInfo.actualAge}}</text>
+      <text class="baby-loading" wx:else>加载中...</text>
+      <text class="baby-premature" wx:if="{{ageInfo.isPremature && ageInfo.correctedAge}}">
+        纠正：{{ageInfo.correctedAge}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <view class="action-item" bind:tap="onNavigateTo" data-url="/pages/records/records">
+      <text class="action-icon">📊</text>
+      <text class="action-label">记录</text>
+    </view>
+    <view class="action-item" bind:tap="onNavigateTo" data-url="/pages/growth/growth">
+      <text class="action-icon">📈</text>
+      <text class="action-label">生长曲线</text>
+    </view>
+    <view class="action-item" bind:tap="onNavigateTo" data-url="/pages/babies/babies">
+      <text class="action-icon">👶</text>
+      <text class="action-label">宝宝管理</text>
+    </view>
+    <view class="action-item" bind:tap="onNavigateTo" data-url="/pages/profile/profile">
+      <text class="action-icon">⚙️</text>
+      <text class="action-label">设置</text>
+    </view>
+  </view>
+
+  <!-- 今日摘要 -->
+  <view class="today-summary">
+    <view class="summary-title">今日摘要</view>
+    <view class="summary-stats">
+      <view class="stat-item">
+        <text class="stat-icon">🍼</text>
+        <text class="stat-value">{{todaySummary.feedingCount}}次</text>
+        <text class="stat-label">喝奶</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-icon">💤</text>
+        <text class="stat-value">{{todaySummary.sleepHours}}h</text>
+        <text class="stat-label">睡眠</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-icon">💩</text>
+        <text class="stat-value">{{todaySummary.diaperPoopCount}}次</text>
+        <text class="stat-label">便便</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-icon">💧</text>
+        <text class="stat-value">{{todaySummary.diaperPeeCount}}次</text>
+        <text class="stat-label">小便</text>
+      </view>
+    </view>
+    <button class="quick-add-btn" bind:tap="onQuickAdd">+ 快速记录</button>
+  </view>
+</view>

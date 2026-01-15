@@ -1,0 +1,183 @@
+<!--record-daily.wxml-->
+<view class="record-daily-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">
+      <text wx:if="{{type === 'feeding'}}">添加喝奶记录 🍼</text>
+      <text wx:if="{{type === 'diaper'}}">添加便便/小便记录 💩</text>
+      <text wx:if="{{type === 'sleep'}}">添加睡眠记录 💤</text>
+    </text>
+    <text class="page-date">{{date}}</text>
+  </view>
+
+  <!-- 喝奶表单 -->
+  <view class="form-section" wx:if="{{type === 'feeding'}}">
+    <!-- 时间 -->
+    <view class="form-item">
+      <text class="form-label">时间</text>
+      <picker mode="time" value="{{formData.time}}" bind:change="onFieldChange" data-field="time">
+        <view class="picker-value">{{formData.time}}</view>
+      </picker>
+    </view>
+
+    <!-- 喂奶类型 -->
+    <view class="form-item">
+      <text class="form-label">喂奶类型</text>
+      <radio-group bind:change="onTypeChange">
+        <label class="radio-item" wx:for="{{feedingTypes}}" wx:key="value">
+          <radio value="{{item.value}}" checked="{{formData.type === item.value}}" />
+          <text>{{item.label}}</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <!-- 数量/时长 -->
+    <view class="form-item" wx:if="{{formData.type === 'formula' || formData.type === 'mixed'}}">
+      <text class="form-label">数量（ml）</text>
+      <input
+        class="form-input"
+        type="digit"
+        placeholder="请输入数量"
+        value="{{formData.amount}}"
+        bind:input="onFieldChange"
+        data-field="amount"
+      />
+    </view>
+
+    <view class="form-item" wx:if="{{formData.type === 'breast' || formData.type === 'mixed'}}">
+      <text class="form-label">时长（分钟）</text>
+      <input
+        class="form-input"
+        type="digit"
+        placeholder="请输入时长"
+        value="{{formData.duration}}"
+        bind:input="onFieldChange"
+        data-field="duration"
+      />
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <text class="form-label">备注（可选）</text>
+      <textarea
+        class="form-textarea"
+        placeholder="请输入备注"
+        value="{{formData.notes}}"
+        bind:input="onFieldChange"
+        data-field="notes"
+        maxlength="100"
+      />
+    </view>
+  </view>
+
+  <!-- 便便/小便表单 -->
+  <view class="form-section" wx:if="{{type === 'diaper'}}">
+    <!-- 时间 -->
+    <view class="form-item">
+      <text class="form-label">时间</text>
+      <picker mode="time" value="{{formData.time}}" bind:change="onFieldChange" data-field="time">
+        <view class="picker-value">{{formData.time}}</view>
+      </picker>
+    </view>
+
+    <!-- 类型 -->
+    <view class="form-item">
+      <text class="form-label">类型</text>
+      <radio-group bind:change="onTypeChange">
+        <label class="radio-item" wx:for="{{diaperTypes}}" wx:key="value" wx:for-item="item">
+          <radio value="{{item.value}}" checked="{{formData.subtype === item.value}}" />
+          <text>{{item.label}}</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <!-- 便便特有字段 -->
+    <block wx:if="{{formData.subtype === 'poop'}}">
+      <view class="form-item">
+        <text class="form-label">性状</text>
+        <picker range="{{poopTextures}}" bind:change="onTextureChange">
+          <view class="picker-value">{{formData.texture || '请选择'}}</view>
+        </picker>
+      </view>
+
+      <view class="form-item">
+        <text class="form-label">颜色</text>
+        <picker range="{{poopColors}}" bind:change="onColorChange">
+          <view class="picker-value">{{formData.color || '请选择'}}</view>
+        </picker>
+      </view>
+    </block>
+
+    <!-- 量 -->
+    <view class="form-item">
+      <text class="form-label">量</text>
+      <picker range="{{amounts}}" bind:change="onAmountChange">
+        <view class="picker-value">
+          {{formData.amount === 'little' ? '少' : formData.amount === 'much' ? '多' : '正常' || '请选择'}}
+        </view>
+      </picker>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <text class="form-label">备注（可选）</text>
+      <textarea
+        class="form-textarea"
+        placeholder="请输入备注"
+        value="{{formData.notes}}"
+        bind:input="onFieldChange"
+        data-field="notes"
+        maxlength="100"
+      />
+    </view>
+  </view>
+
+  <!-- 睡眠表单 -->
+  <view class="form-section" wx:if="{{type === 'sleep'}}">
+    <!-- 开始时间 -->
+    <view class="form-item">
+      <text class="form-label">开始时间</text>
+      <picker mode="time" value="{{formData.startTime}}" bind:change="onFieldChange" data-field="startTime">
+        <view class="picker-value">{{formData.startTime}}</view>
+      </picker>
+    </view>
+
+    <!-- 结束时间 -->
+    <view class="form-item">
+      <text class="form-label">结束时间</text>
+      <picker mode="time" value="{{formData.endTime}}" bind:change="onFieldChange" data-field="endTime">
+        <view class="picker-value">{{formData.endTime}}</view>
+      </picker>
+    </view>
+
+    <!-- 睡眠质量 -->
+    <view class="form-item">
+      <text class="form-label">睡眠质量</text>
+      <radio-group bind:change="onQualityChange">
+        <label class="radio-item" wx:for="{{sleepQualities}}" wx:key="value">
+          <radio value="{{item.value}}" checked="{{formData.quality === item.value}}" />
+          <text>{{item.label}}</text>
+        </label>
+      </radio-group>
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-item">
+      <text class="form-label">备注（可选）</text>
+      <textarea
+        class="form-textarea"
+        placeholder="请输入备注"
+        value="{{formData.notes}}"
+        bind:input="onFieldChange"
+        data-field="notes"
+        maxlength="100"
+      />
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="form-actions">
+    <button class="action-btn cancel" bind:tap="onCancel">取消</button>
+    <button class="action-btn submit" bind:tap="onSave">保存</button>
+  </view>
+</view>
